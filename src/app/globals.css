@@ -1,26 +1,258 @@
 @import "tailwindcss";
 
 :root {
+  /* Organic Green Theme */
+  --color-organic-50: #f0f9f0;
+  --color-organic-100: #dcf0dc;
+  --color-organic-200: #bce2bc;
+  --color-organic-300: #90cd90;
+  --color-organic-400: #5db05d;
+  --color-organic-500: #3d8e3d;
+  --color-organic-600: #2d732d;
+  --color-organic-700: #245c24;
+  --color-organic-800: #1f4b1f;
+  --color-organic-900: #1a3f1a;
+  --color-organic-950: #0e230e;
+
+  /* Earthy Brown */
+  --color-earth-50: #f8f6f2;
+  --color-earth-100: #f0ebe0;
+  --color-earth-200: #e2d8c2;
+  --color-earth-300: #d0bf9c;
+  --color-earth-400: #bba173;
+  --color-earth-500: #a98654;
+  --color-earth-600: #947048;
+  --color-earth-700: #7a5a3d;
+  --color-earth-800: #664d35;
+  --color-earth-900: #55412d;
+
+  /* Soft Blue */
+  --color-soft-blue: #e6f2ff;
+  --color-soft-yellow: #fff9e6;
+  --color-soft-red: #ffe6e6;
+
+  /* Theme variables */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --primary: #3d8e3d;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f9f0;
+  --secondary-foreground: #2d732d;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #a98654;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #ffffff;
+  --ring: #3d8e3d;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #1a1a1a;
+  --card-foreground: #ededed;
+  --primary: #5db05d;
+  --primary-foreground: #0a0a0a;
+  --secondary: #245c24;
+  --secondary-foreground: #ededed;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #947048;
+  --accent-foreground: #ededed;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #ededed;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #5db05d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Custom organic colors */
+  --color-organic-50: var(--color-organic-50);
+  --color-organic-100: var(--color-organic-100);
+  --color-organic-200: var(--color-organic-200);
+  --color-organic-300: var(--color-organic-300);
+  --color-organic-400: var(--color-organic-400);
+  --color-organic-500: var(--color-organic-500);
+  --color-organic-600: var(--color-organic-600);
+  --color-organic-700: var(--color-organic-700);
+  --color-organic-800: var(--color-organic-800);
+  --color-organic-900: var(--color-organic-900);
+  --color-organic-950: var(--color-organic-950);
+
+  --color-earth-50: var(--color-earth-50);
+  --color-earth-100: var(--color-earth-100);
+  --color-earth-200: var(--color-earth-200);
+  --color-earth-300: var(--color-earth-300);
+  --color-earth-400: var(--color-earth-400);
+  --color-earth-500: var(--color-earth-500);
+  --color-earth-600: var(--color-earth-600);
+  --color-earth-700: var(--color-earth-700);
+  --color-earth-800: var(--color-earth-800);
+  --color-earth-900: var(--color-earth-900);
+
+  --color-soft-blue: var(--color-soft-blue);
+  --color-soft-yellow: var(--color-soft-yellow);
+  --color-soft-red: var(--color-soft-red);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-organic-50);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-organic-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-organic-400);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-organic-200);
+  color: var(--color-organic-900);
+}
+
+/* Additional custom styles */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Custom scrollbar for code blocks */
+pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-organic-500 focus:ring-offset-2;
+}
+
+/* Form input styles */
+.input-field {
+  @apply block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-organic-500 focus:outline-none focus:ring-organic-500 sm:text-sm;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md bg-organic-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-organic-700 focus:outline-none focus:ring-2 focus:ring-organic-500 focus:ring-offset-2 disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-organic-500 focus:ring-offset-2 disabled:opacity-50;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white shadow rounded-lg border border-gray-200;
+}
+
+.card-header {
+  @apply px-6 py-4 border-b border-gray-200;
+}
+
+.card-body {
+  @apply px-6 py-4;
+}
+
+.card-footer {
+  @apply px-6 py-4 border-t border-gray-200;
+}
+
+/* Add to your global.css or tailwind.config.js */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+}
+
+/* Add to globals.css */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  .input-field {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500;
+  }
 }
